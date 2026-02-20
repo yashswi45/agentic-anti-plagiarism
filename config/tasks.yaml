@@ -1,0 +1,37 @@
+detection_task:
+  description: >
+    Analyze the following raw text for plagiarism:
+    "{raw_text}"
+    
+    Use your web search tools to find highly similar or exact match sentences online. 
+    Identify the original language of the text.
+  expected_output: >
+    A detailed report listing the flagged plagiarized sentences, the suspected sources, and the original language of the text.
+  agent: detective
+
+rewriting_task:
+  description: >
+    Take the plagiarism report and the original text: "{raw_text}".
+    
+    Rewrite the plagiarized sections completely so they are 100% original. 
+    Simultaneously, translate the ENTIRE text into {target_language}.
+    Ensure the final rewritten and translated text matches this specific tone: {target_tone}.
+  expected_output: >
+    A fully translated ({target_language}), tone-matched ({target_tone}), and plagiarism-free draft of the original text.
+  agent: wordsmith
+
+qa_task:
+  description: >
+    Review the Wordsmith's draft. 
+    
+    Compare it against the original text: "{raw_text}".
+    Verify three things:
+    1. Is the meaning fully preserved?
+    2. Is it accurately translated into {target_language}?
+    3. Does it perfectly capture the {target_tone} tone?
+    
+    If it fails any of these, adjust the text yourself until it passes.
+  expected_output: >
+    The final, polished text that is 100% original, accurately translated into {target_language}, and matches the {target_tone} tone. Return ONLY the final text.
+  agent: judge
+

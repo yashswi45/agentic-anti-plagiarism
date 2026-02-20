@@ -1,0 +1,6 @@
+crewai
+langchain-groq
+langchain-community
+tavily-python
+python-dotenv
+litellm
